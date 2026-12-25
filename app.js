@@ -1,6 +1,6 @@
-import { dayNumber, warmth, tag, progress, parseLinks, sentence, lookup, judge, better, shareLines, shareText, nextStreak } from "./rules.js?v=3d337aae";
-import { makeScene } from "./scene.js?v=3d337aae";
-import { makeCard } from "./card.js?v=3d337aae";
+import { dayNumber, warmth, tag, progress, parseLinks, sentence, lookup, judge, better, shareLines, shareText, nextStreak } from "./rules.js?v=8b6b0788";
+import { makeScene } from "./scene.js?v=8b6b0788";
+import { makeCard } from "./card.js?v=8b6b0788";
 
 const $ = id => document.getElementById(id);
 const up = w => w.toUpperCase();
@@ -91,7 +91,7 @@ function renderEnd() {
     : (g === n ? `Every step is gold. The shortest road has ${puzzle.par} steps. Can you find it?` : `A good road. The best road has ${puzzle.par} steps, and all of them are gold.`);
   $("bestLine").textContent = worse ? "Your best road is still the better one, so it is kept. You can try again." : "";
   const result = { day, start: puzzle.start, par: puzzle.par, gold: S.best.gold, hints: S.hints.length };
-  $("share").textContent = shareText(result); drawCard(result);
+  $("share").textContent = shareText({ ...result, link }); drawCard(result);
   $("again").hidden = S.best.gold.length === puzzle.par && S.best.gold.every(Boolean);
   $("paths").replaceChildren(...puzzle.roads.map(r => el("li", "", r.map(up).join(" → "))));
   const s = store.get("streak");
@@ -100,7 +100,7 @@ function renderEnd() {
 }
 
 let picture = null, drawn = "";
-const local = ["localhost", "127.0.0.1"].includes(location.hostname), address = local ? "" : (location.host + location.pathname).replace(/\/(index\.html)?$/, "");
+const local = ["localhost", "127.0.0.1"].includes(location.hostname), address = local ? "" : (location.host + location.pathname).replace(/\/(index\.html)?$/, ""), link = address && `https://${address}/`;
 /** The card is made as soon as the road is finished: the browser only opens its share sheet straight after a press. */
 async function drawCard(result) {
   const key = JSON.stringify(result); if (key === drawn) return;

@@ -68,7 +68,7 @@ export function shareLines({ day, start, gold, par, hints }) {
 }
 export function shareText(p) {
   const l = shareLines(p);
-  return `${l.title}\n${l.route}\n${p.gold.map(g => (g ? "🔥" : "▫️")).join("")} ${l.result}`;
+  return `${l.title}\n${l.route}\n${p.gold.map(g => (g ? "🔥" : "▫️")).join("")} ${l.result}${p.link ? "\n" + p.link : ""}`;
 }
 
 /** Streak after bringing the spark home on `day`: { last, count, best }. */

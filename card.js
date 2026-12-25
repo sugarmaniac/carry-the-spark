@@ -1,8 +1,8 @@
 // The share card: a 1080 x 1080 picture drawn in the browser. It names the day, the lost word and the player's own steps, never the words of the road or par.
-import { loadArt, paintBack, GROUND, H } from "./scene.js?v=3d337aae";
-const SIZE = 1080, W = 200, K = 5, X = 40, Y = 168;              // the scene is W x H art pixels, drawn K times as large at X, Y
+import { loadArt, paintBack, GROUND, H } from "./scene.js?v=8b6b0788";
+const SIZE = 1080, WIDE = 200, K = 5, X = 40, Y = 168;           // the scene is WIDE x H art pixels, drawn K times as large at X, Y
 
-function night(img, gold) {
+export function night(img, gold, W = WIDE) {
   const c = document.createElement("canvas"), shade = document.createElement("canvas"); c.width = shade.width = W; c.height = shade.height = H;
   const g = c.getContext("2d"), s = shade.getContext("2d"), hx = W - 46, put = (n, x, y, w, h, f = 0) => g.drawImage(img[n], f * w, 0, w, h, Math.round(x), Math.round(y), w, h);
   g.imageSmoothingEnabled = false; paintBack(g, img, W);
@@ -32,8 +32,8 @@ export async function makeCard({ lines, gold, fonts }) {
   const sky = g.createLinearGradient(0, 0, 0, SIZE); [[0, "#0E0B16"], [.3, "#14121F"], [.8, "#21182A"], [1, "#2B1B1E"]].forEach(s => sky.addColorStop(...s)); g.fillStyle = sky; g.fillRect(0, 0, SIZE, SIZE);
   g.imageSmoothingEnabled = false;
   g.drawImage(img.icon, X, 48, 80, 80); text(lines.title, X + 100, 107, 600, 56, fonts.head, "#FFCB45", "left", SIZE - 2 * X - 100);
-  g.fillStyle = "rgba(0,0,0,.4)"; g.fillRect(X + 8, Y + 8, W * K, H * K);
-  g.drawImage(night(img, gold), X, Y, W * K, H * K); g.strokeStyle = "#4A3540"; g.lineWidth = 6; g.strokeRect(X, Y, W * K, H * K);
+  g.fillStyle = "rgba(0,0,0,.4)"; g.fillRect(X + 8, Y + 8, WIDE * K, H * K);
+  g.drawImage(night(img, gold), X, Y, WIDE * K, H * K); g.strokeStyle = "#4A3540"; g.lineWidth = 6; g.strokeRect(X, Y, WIDE * K, H * K);
   text(lines.route, SIZE / 2, 756, 700, 72, fonts.body, "#F6F2E6", "center");
   // Lanterns, one per step: bright for gold, dim for a plain step.
   const n = gold.length, step = Math.min(92, (SIZE - 2 * X) / n), size = Math.min(96, Math.floor(step / 16) * 16 + 16), f = img.lantern.height;
