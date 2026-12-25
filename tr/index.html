@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kıvılcımı Yuvaya Taşı</title>
+<meta name="description" content="Günlük bir kelime bulmacası. Kaybolan kıvılcımı, anlamı birbirine yakın kelimelerden geçirerek yuvasına taşı. İstediğin kadar dene. Reklam yok, takip yok.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14121F">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css?v=3d337aae">
+<style>body,button,input,.share,cite,.chain button,.chain b{font-family:system-ui,sans-serif!important}h1,h2,h3,.lede,blockquote{font-family:Georgia,serif!important}</style>
+</head>
+<body>
+<header class="top">
+  <h1><img src="../img/icon.png" width="40" height="40" alt=""> Kıvılcımı Yuvaya Taşı</h1>
+  <nav><a class="help" href="#how">Nasıl oynanır</a><a class="lang" id="lang" href="../" hreflang="en" lang="en" aria-label="Play in English">EN</a></nav>
+</header>
+<main>
+  <section class="play" aria-label="Bugünün bulmacası">
+    <p class="day" id="dayline">Günlük kelime bulmacası</p>
+    <p class="lede" id="lede">Bir kıvılcım soğukta yolunu kaybetti. Onu <b>YUVA</b>ya taşı.</p>
+
+    <figure class="scene">
+      <canvas id="scene" role="img" aria-label="Yıkık bir kuleden küçük bir eve uzanan karlı bir gece yolu. Kıvılcım yolda."></canvas>
+      <span class="bubble" id="bubble" aria-hidden="true"></span>
+      <figcaption><span id="startName"></span><span>YUVA</span></figcaption>
+    </figure>
+
+    <div class="status">
+      <p class="lanterns"><span id="lamps" aria-hidden="true"></span><span id="lampText"></span></p>
+      <p class="fogline" id="fogline"></p>
+    </div>
+
+    <ol class="chain" id="chain" aria-label="Buraya kadarki yolun" hidden></ol>
+
+    <form id="form" autocomplete="off">
+      <label for="guess">Şu kelimeye yakın bir kelime yaz: <b id="cur">…</b></label>
+      <div class="row">
+        <input type="text" id="guess" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" maxlength="24" disabled>
+        <button class="primary" type="submit" id="go" disabled>Taşı</button>
+        <button type="button" id="hint" disabled>İpucu</button>
+      </div>
+    </form>
+    <p class="msg" id="msg" role="status">Fenerler yakılıyor…</p>
+
+    <section class="end" id="end" tabindex="-1" hidden>
+      <div class="endtop"><div class="endart hearth" id="endart" aria-hidden="true"></div><div><h2>Kıvılcım yuvasında</h2><p id="endLine"></p><p id="bestLine" class="next"></p></div></div>
+      <img class="card" id="card" width="1080" height="1080" alt="" hidden>
+      <div class="row"><button type="button" class="primary" id="send" hidden>Paylaş</button><button type="button" id="keep" hidden>Resmi kaydet</button><button type="button" id="copy">Metni kopyala</button></div>
+      <pre class="share" id="share" hidden></pre>
+      <div class="row"><button type="button" id="again">Başka bir yol dene</button><span class="streak" id="streak"></span></div>
+      <details><summary>Dikkat, cevap içerir: en kısa yollar</summary><ol class="paths" id="paths"></ol></details>
+      <blockquote>“Işık ödünçtür, geri verilir.”<cite>Fenerciler Loncası'nın eski yemini</cite></blockquote>
+      <p class="next" id="next"></p>
+    </section>
+
+    <h2 class="logtitle" id="logTitle" hidden>Yolun</h2>
+    <ol class="log" id="log"></ol>
+  </section>
+
+  <section class="how" id="how">
+    <h2>Nasıl oynanır</h2>
+    <ol class="cards">
+      <li>
+        <div class="art words" aria-hidden="true"><b>BUZ</b><i></i><b>SU</b><i></i><b>NEHİR</b></div>
+        <h3>Anlamdan anlama yürü</h3><p>Kıvılcımın durduğu kelimeye anlamca yakın bir kelime yaz. Kıvılcım o kelimeye geçer.</p>
+      </li>
+      <li>
+        <div class="art goldart" aria-hidden="true"><b>BUZ</b><i></i><b>SU</b><span>BUZ, SUyun donmuş hâlidir</span></div>
+        <h3>Altın adımlar</h3><p>Oyun iki kelimenin birbirine nasıl bağlandığını biliyorsa o adım altın olur. En iyi yol, en kısa olan ve her adımı altın olan yoldur.</p>
+      </li>
+      <li>
+        <div class="art back" aria-hidden="true"><b>BUZ</b><i></i><b>SU</b><i></i><b class="gone">NEHİR</b></div>
+        <h3>Başka yoldan git</h3><p>İstediğin kadar deneyebilirsin. Yolundaki bir kelimeye basarsan oraya dönersin, başka bir yol denersin.</p>
+      </li>
+      <li>
+        <div class="art near" aria-hidden="true"><i class="tower"></i><i class="spark"></i><i class="house"></i></div>
+        <h3>Sayı küçüldükçe yaklaşırsın</h3><p>Her kelimenin yanında, 6.573 kelime arasındaki sırası yazar. 1. sıradaki kelime YUVAya en yakın olandır.</p>
+      </li>
+      <li>
+        <div class="art fog" aria-hidden="true"><b>EV</b><i></i></div>
+        <h3>Bugünün sisi</h3><p>Her gün dört kelime sisin içinde kalır, kullanılamaz. Sen başka bir yol bul.</p>
+      </li>
+    </ol>
+    <p class="after">İpucu almak serbest, ama paylaştığın sonuçta görünür.</p>
+  </section>
+</main>
+<footer>
+  <p>Dusk serisinden bir Sugarmaniac oyunu. Reklam yok, takip yok.</p>
+  <details><summary>Emeği geçenler ve lisanslar</summary>
+    <p>Kelime anlamları: <a href="https://github.com/commonsense/conceptnet-numberbatch">ConceptNet Numberbatch 19.08</a> ve <a href="https://conceptnet.io">ConceptNet 5.7</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, ve <a href="https://fasttext.cc/docs/en/crawl-vectors.html">fastText</a> Türkçe kelime vektörleri (Grave ve arkadaşları, 2018), <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; bu oyun için kısaltıldı ve sıralandı. Kelime sıklıkları: Robyn Speer'in hazırladığı <a href="https://github.com/rspeer/wordfreq">wordfreq</a>, CC BY-SA 4.0; içinde Marc Brysbaert ve arkadaşlarının SUBTLEX listeleri ile <a href="http://books.google.com/ngrams">Google Books Ngrams</a> yer alır. Yazı tipleri: Spectral ve Figtree, <a href="../fonts/OFL.txt">SIL Open Font License</a>.</p>
+  </details>
+</footer>
+<script type="module" src="app.js?v=3d337aae"></script>
+</body>
+</html>
