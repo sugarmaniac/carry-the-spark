@@ -1,5 +1,5 @@
 // The share card: a 1080 x 1080 picture drawn in the browser. It names the day, the lost word and the player's own steps, never the words of the road or par.
-import { loadArt, paintBack, GROUND, H } from "./scene.js?v=8b6b0788";
+import { loadArt, paintBack, GROUND, H } from "./scene.js?v=7fd29291";
 const SIZE = 1080, WIDE = 200, K = 5, X = 40, Y = 168;           // the scene is WIDE x H art pixels, drawn K times as large at X, Y
 
 export function night(img, gold, W = WIDE) {

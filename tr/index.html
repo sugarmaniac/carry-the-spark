@@ -16,7 +16,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#14121F">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css?v=8b6b0788">
+<link rel="stylesheet" href="../style.css?v=7fd29291">
 <style>body,button,input,.share,cite,.chain button,.chain b{font-family:system-ui,sans-serif!important}h1,h2,h3,.lede,blockquote{font-family:Georgia,serif!important}</style>
 </head>
 <body>
@@ -25,8 +25,8 @@
   <nav><a class="help" href="#how">Nasıl oynanır</a><a class="lang" id="lang" href="../" hreflang="en" lang="en" aria-label="Play in English">EN</a></nav>
 </header>
 <main>
-  <section class="play" aria-label="Bugünün bulmacası">
-    <p class="day" id="dayline">Günlük kelime bulmacası</p>
+  <section class="play" id="play" aria-label="Bugünün bulmacası">
+    <p class="day"><span id="dayline">Günlük kelime bulmacası</span> <a id="today" href="./" hidden>Bugünün bulmacasına git</a></p>
     <p class="lede" id="lede">Bir kıvılcım soğukta yolunu kaybetti. Onu <b>YUVA</b>ya taşı.</p>
 
     <figure class="scene">
@@ -42,6 +42,8 @@
 
     <ol class="chain" id="chain" aria-label="Buraya kadarki yolun" hidden></ol>
 
+    <p class="msg" id="msg" role="status">Fenerler yakılıyor…</p>
+
     <form id="form" autocomplete="off">
       <label for="guess">Şu kelimeye yakın bir kelime yaz: <b id="cur">…</b></label>
       <div class="row">
@@ -50,7 +52,10 @@
         <button type="button" id="hint" disabled>İpucu</button>
       </div>
     </form>
-    <p class="msg" id="msg" role="status">Fenerler yakılıyor…</p>
+    <section class="first" id="first" hidden>
+      <h2>İlk adımın</h2>
+      <ol><li>Anlamca yakın bir kelime yaz. BUZ → SU</li><li>Sonra o kelimeye yakın bir kelime yaz. Böylece YUVAya var.</li><li>İstediğin kadar dene. Yanlış kelime bir şey kaybettirmez.</li></ol>
+    </section>
 
     <section class="end" id="end" tabindex="-1" hidden>
       <div class="endtop"><div class="endart hearth" id="endart" aria-hidden="true"></div><div><h2>Kıvılcım yuvasında</h2><p id="endLine"></p><p id="bestLine" class="next"></p></div></div>
@@ -65,6 +70,12 @@
 
     <h2 class="logtitle" id="logTitle" hidden>Yolun</h2>
     <ol class="log" id="log"></ol>
+
+    <details class="past" id="past">
+      <summary>Geçmiş günler</summary>
+      <p id="pastNote">Geçmiş günleri istediğin zaman oyna. Üst üste gün sayına eklenmez.</p>
+      <ol id="pastDays"></ol>
+    </details>
   </section>
 
   <section class="how" id="how">
@@ -72,11 +83,11 @@
     <ol class="cards">
       <li>
         <div class="art words" aria-hidden="true"><b>BUZ</b><i></i><b>SU</b><i></i><b>NEHİR</b></div>
-        <h3>Anlamdan anlama yürü</h3><p>Kıvılcımın durduğu kelimeye anlamca yakın bir kelime yaz. Kıvılcım o kelimeye geçer.</p>
+        <h3>Anlamdan anlama yürü</h3><p>Kıvılcımın durduğu kelimeye anlamca yakın bir kelime yaz. En yakın 20 kelimeden biriyse ya da oyun aralarında bir bağ biliyorsa sayılır. Zıt anlamlılar da sayılır, SOĞUK ile SICAK gibi.</p>
       </li>
       <li>
         <div class="art goldart" aria-hidden="true"><b>BUZ</b><i></i><b>SU</b><span>BUZ, SUyun donmuş hâlidir</span></div>
-        <h3>Altın adımlar</h3><p>Oyun iki kelimenin birbirine nasıl bağlandığını biliyorsa o adım altın olur. En iyi yol, en kısa olan ve her adımı altın olan yoldur.</p>
+        <h3>Altın adımlar</h3><p>Oyun iki kelimenin bağını tek cümleyle söyleyebiliyorsa o adım altın olur. Söyleyecek cümlesi yoksa adım sade kalır. En iyi yol, en kısa olan ve her adımı altın olan yoldur.</p>
       </li>
       <li>
         <div class="art back" aria-hidden="true"><b>BUZ</b><i></i><b>SU</b><i></i><b class="gone">NEHİR</b></div>
@@ -84,7 +95,7 @@
       </li>
       <li>
         <div class="art near" aria-hidden="true"><i class="tower"></i><i class="spark"></i><i class="house"></i></div>
-        <h3>Sayı küçüldükçe yaklaşırsın</h3><p>Her kelimenin yanında, 6.573 kelime arasındaki sırası yazar. 1. sıradaki kelime YUVAya en yakın olandır.</p>
+        <h3>Sayı küçüldükçe yaklaşırsın</h3><p>Her kelimenin yanında, 13.255 kelime arasındaki sırası yazar. 1. sıradaki kelime YUVAya en yakın olandır.</p>
       </li>
       <li>
         <div class="art fog" aria-hidden="true"><b>EV</b><i></i></div>
@@ -92,14 +103,15 @@
       </li>
     </ol>
     <p class="after">İpucu almak serbest, ama paylaştığın sonuçta görünür.</p>
+    <p class="after"><a href="#play">Bulmacaya dön</a></p>
   </section>
 </main>
 <footer>
   <p>Dusk serisinden bir Sugarmaniac oyunu. Reklam yok, takip yok.</p>
   <details><summary>Emeği geçenler ve lisanslar</summary>
-    <p>Kelime anlamları: <a href="https://github.com/commonsense/conceptnet-numberbatch">ConceptNet Numberbatch 19.08</a> ve <a href="https://conceptnet.io">ConceptNet 5.7</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, ve <a href="https://fasttext.cc/docs/en/crawl-vectors.html">fastText</a> Türkçe kelime vektörleri (Grave ve arkadaşları, 2018), <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; bu oyun için kısaltıldı ve sıralandı. Kelime sıklıkları: Robyn Speer'in hazırladığı <a href="https://github.com/rspeer/wordfreq">wordfreq</a>, CC BY-SA 4.0; içinde Marc Brysbaert ve arkadaşlarının SUBTLEX listeleri ile <a href="http://books.google.com/ngrams">Google Books Ngrams</a> yer alır. Yazı tipleri: Spectral ve Figtree, <a href="../fonts/OFL.txt">SIL Open Font License</a>.</p>
+    <p>Kelime anlamları: <a href="https://github.com/commonsense/conceptnet-numberbatch">ConceptNet Numberbatch 19.08</a> ve <a href="https://conceptnet.io">ConceptNet 5.7</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, ve <a href="https://fasttext.cc/docs/en/crawl-vectors.html">fastText</a> Türkçe kelime vektörleri (Grave ve arkadaşları, 2018), <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, ve <a href="https://tr.wiktionary.org">Vikisözlük</a>, CC BY-SA 4.0; bu oyun için kısaltıldı ve sıralandı. Kelime sıklıkları: Robyn Speer'in hazırladığı <a href="https://github.com/rspeer/wordfreq">wordfreq</a>, CC BY-SA 4.0; içinde Marc Brysbaert ve arkadaşlarının SUBTLEX listeleri ile <a href="http://books.google.com/ngrams">Google Books Ngrams</a> yer alır. Yazı tipleri: Spectral ve Figtree, <a href="../fonts/OFL.txt">SIL Open Font License</a>.</p>
   </details>
 </footer>
-<script type="module" src="app.js?v=8b6b0788"></script>
+<script type="module" src="app.js?v=7fd29291"></script>
 </body>
 </html>

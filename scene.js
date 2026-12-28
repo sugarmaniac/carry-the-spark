@@ -76,7 +76,7 @@ export async function makeScene(canvas, label) {
     for (const f of flakes) { g.fillStyle = f.s > 1 ? "#F6F2E6" : "#C5C8D8"; g.fillRect(Math.round((f.x * W + Math.sin(t + f.y * 9) * 3 + W) % W), Math.round((f.y * H + t * f.v) % H), 1, 1); }
     const k = canvas.clientWidth / W, half = label.offsetWidth / 2;
     label.style.left = Math.max(half + 4, Math.min(canvas.clientWidth - half - 4, (arrived ? hx + 16 : x + 8) * k)) + "px";
-    label.style.top = (arrived ? GROUND - 40 : y - 8) * k + "px";
+    label.style.top = Math.max(label.offsetHeight + 4, canvas.offsetTop + (arrived ? GROUND - 40 : y - 8) * k) + "px";      // a phone cuts off some sky
   }
   function loop(ms) { if (visible && ms - last > 33) { last = ms; draw(ms); } if (!still.matches) requestAnimationFrame(loop); }
   const redraw = () => { if (still.matches) draw(performance.now()); };

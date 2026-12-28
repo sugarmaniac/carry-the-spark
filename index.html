@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#14121F">
 <link rel="icon" href="img/icon.png">
 <link rel="preload" href="fonts/spectral-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=8b6b0788">
+<link rel="stylesheet" href="style.css?v=7fd29291">
 </head>
 <body>
 <header class="top">
@@ -25,8 +25,8 @@
   <nav><a class="help" href="#how">How to play</a><a class="lang" id="lang" href="tr/" hreflang="tr" lang="tr" aria-label="Türkçe oyna">TR</a></nav>
 </header>
 <main>
-  <section class="play" aria-label="Today's puzzle">
-    <p class="day" id="dayline">A daily word puzzle</p>
+  <section class="play" id="play" aria-label="Today's puzzle">
+    <p class="day"><span id="dayline">A daily word puzzle</span> <a id="today" href="./" hidden>Go to today's puzzle</a></p>
     <p class="lede" id="lede">A spark is lost in the cold. Carry it <b>HOME</b>.</p>
 
     <figure class="scene">
@@ -42,6 +42,8 @@
 
     <ol class="chain" id="chain" aria-label="Your road so far" hidden></ol>
 
+    <p class="msg" id="msg" role="status">Lighting the lanterns…</p>
+
     <form id="form" autocomplete="off">
       <label for="guess">A word close to <b id="cur">…</b></label>
       <div class="row">
@@ -50,7 +52,10 @@
         <button type="button" id="hint" disabled>Hint</button>
       </div>
     </form>
-    <p class="msg" id="msg" role="status">Lighting the lanterns…</p>
+    <section class="first" id="first" hidden>
+      <h2>Your first step</h2>
+      <ol><li>Type a word close in meaning. ICE → WATER</li><li>Then a word close to that one, and so on until HOME.</li><li>Tries are unlimited. A wrong word costs nothing.</li></ol>
+    </section>
 
     <section class="end" id="end" tabindex="-1" hidden>
       <div class="endtop"><div class="endart hearth" id="endart" aria-hidden="true"></div><div><h2>The spark is home</h2><p id="endLine"></p><p id="bestLine" class="next"></p></div></div>
@@ -65,6 +70,12 @@
 
     <h2 class="logtitle" id="logTitle" hidden>Your road</h2>
     <ol class="log" id="log"></ol>
+
+    <details class="past" id="past">
+      <summary>Past days</summary>
+      <p id="pastNote">Play any past day, any time. It does not count for your days in a row.</p>
+      <ol id="pastDays"></ol>
+    </details>
   </section>
 
   <section class="how" id="how">
@@ -72,11 +83,11 @@
     <ol class="cards">
       <li>
         <div class="art words" aria-hidden="true"><b>ICE</b><i></i><b>WATER</b><i></i><b>RIVER</b></div>
-        <h3>Step by meaning</h3><p>Type a word close in meaning to the spark's word. The spark moves to it.</p>
+        <h3>Step by meaning</h3><p>Type a word close in meaning to the spark's word. It counts if it is among the 20 nearest words, or if the game knows a link. Opposites count too, like COLD and WARM.</p>
       </li>
       <li>
         <div class="art goldart" aria-hidden="true"><b>ICE</b><i></i><b>WATER</b><span>ICE is made of WATER</span></div>
-        <h3>Gold steps</h3><p>A step is gold when the game knows how the two words are linked. The best road is the shortest and all gold.</p>
+        <h3>Gold steps</h3><p>A step is gold when the game can say in one sentence how the two words are linked. If it has no sentence, the step is plain. The best road is the shortest and all gold.</p>
       </li>
       <li>
         <div class="art back" aria-hidden="true"><b>ICE</b><i></i><b>WATER</b><i></i><b class="gone">RIVER</b></div>
@@ -92,14 +103,15 @@
       </li>
     </ol>
     <p class="after">A hint is free, but your shared result shows it.</p>
+    <p class="after"><a href="#play">Back to the puzzle</a></p>
   </section>
 </main>
 <footer>
   <p>A Sugarmaniac game in the Dusk series. No ads, no tracking.</p>
   <details><summary>Credits and licences</summary>
-    <p>Word meanings: <a href="https://github.com/commonsense/conceptnet-numberbatch">ConceptNet Numberbatch 19.08</a> and <a href="https://conceptnet.io">ConceptNet 5.7</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, trimmed and ranked for this game. Word frequencies: <a href="https://github.com/rspeer/wordfreq">wordfreq</a> by Robyn Speer, CC BY-SA 4.0, which includes the SUBTLEX lists by Marc Brysbaert and others and <a href="http://books.google.com/ngrams">Google Books Ngrams</a>. Typefaces: Spectral and Figtree, <a href="fonts/OFL.txt">SIL Open Font License</a>.</p>
+    <p>Word meanings: <a href="https://github.com/commonsense/conceptnet-numberbatch">ConceptNet Numberbatch 19.08</a> and <a href="https://conceptnet.io">ConceptNet 5.7</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, trimmed and ranked for this game. More links from <a href="https://simple.wiktionary.org">Simple English Wiktionary</a>, CC BY-SA 4.0, and <a href="https://en-word.net">Open English WordNet 2025</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Word frequencies: <a href="https://github.com/rspeer/wordfreq">wordfreq</a> by Robyn Speer, CC BY-SA 4.0, which includes the SUBTLEX lists by Marc Brysbaert and others and <a href="http://books.google.com/ngrams">Google Books Ngrams</a>. Typefaces: Spectral and Figtree, <a href="fonts/OFL.txt">SIL Open Font License</a>.</p>
   </details>
 </footer>
-<script type="module" src="app.js?v=8b6b0788"></script>
+<script type="module" src="app.js?v=7fd29291"></script>
 </body>
 </html>
